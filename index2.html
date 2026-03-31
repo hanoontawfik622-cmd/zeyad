@@ -1,0 +1,1836 @@
+<!DOCTYPE html>
+<html lang="eg" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IYORA</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@10/swiper-bundle.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+
+<style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+html, body, * {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+}
+h1, h2, h3, h4 {
+  font-weight: 700;
+}
+
+p, li {
+  font-weight: 400;
+}
+button, .btn {
+  font-weight: 500;
+}
+body {
+  direction: ltr;
+  text-align: left;
+}
+p {
+  line-height: 1.9;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.5;
+}
+
+
+body{
+  padding-top:80px;
+  background:#000;
+}
+
+/* ===== Header ===== */
+.site-header{
+  position:fixed;
+  top:0;
+  right:0;
+  width:100%;
+  background:#fff;
+  border-bottom:1px solid #eee;
+  z-index:1000;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* Logo */
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:hsl(248, 82%, 52%);
+}
+
+/* Left (Menu + Button) */
+.left-area{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.menu-icon{
+  font-size:26px;
+  cursor:pointer;
+}
+
+.btn{
+  background:hsl(248, 82%, 52%);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:25px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* Language Switcher */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-icon {
+  cursor: pointer;
+  font-size: 20px;
+  margin-left: 15px;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: #fff;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  width: 150px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  display: none;
+}
+
+.lang-menu li {
+  padding: 8px 15px;
+}
+
+.lang-menu li a {
+  text-decoration: none;
+  color: #333;
+  display: block;
+}
+
+.lang-menu li:hover {
+  background: #f2f2f2;
+}
+
+/* ===== Side Menu ===== */
+.menu{
+  position:fixed;
+  top:80px;
+  right:-100%;
+  width:260px;
+  height:100%;
+  background:#111;
+  transition:0.3s ease;
+  z-index:999;
+}
+
+.menu.show{
+  right:0;
+}
+
+.menu ul{
+  list-style:none;
+  padding:30px;
+}
+
+.menu li{
+  margin-bottom:20px;
+}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+}
+
+.menu a:hover{
+  color:hsl(248, 82%, 52%);
+}
+
+/* ===== Hero Section ===== */
+.hero{
+  height:100vh;
+  background:
+    linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)),
+    url("hero.jpg") center/cover no-repeat;
+  display:flex;
+  align-items:center;
+}
+
+.hero-content{
+  max-width:600px;
+  padding:40px;
+  color:#fff;
+}
+
+.hero h1{
+  color:hsl(248, 82%, 52%);
+  font-size:42px;
+  margin-bottom:15px;
+}
+
+.hero p{
+  line-height:1.8;
+  font-size:16px;
+  margin-bottom:25px;
+}
+
+.hero-btn{
+  background:hsl(248, 82%, 52%);
+  color:#fff;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:15px;
+}
+
+/* Content */
+.content{
+  padding:60px 40px;
+  background:#f5f5f5;
+  text-align:center;
+}
+.image-section{
+  height: 70vh;
+  position: relative;
+  overflow: hidden;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  direction: rtl;
+}
+
+/* الفيديو */
+.bg-video{
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  min-width: 100%;
+  min-height: 100%;
+  width: auto;
+  height: auto;
+  transform: translate(-50%, -50%);
+  object-fit: cover;
+  z-index: 1;
+}
+
+/* طبقة شفافة */
+.overlay{
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6));
+  z-index: 2;
+}
+
+/* النص */
+.text{
+  position: relative;
+  z-index: 3;
+  color: #fff;
+  max-width: 800px;
+  padding: 20px;
+}
+
+.hero-btn{
+  display:inline-block;
+  margin-top:15px;
+  padding:12px 30px;
+  background:#0d6efd;
+  color:#fff;
+  text-decoration:none;
+  border-radius:6px;
+  transition:0.3s;
+}
+
+.hero-btn:hover{
+  background:#084298;
+}
+
+
+.image-section .text{
+  color:#fff;
+  max-width:700px;
+  padding:30px;
+}
+
+.image-section h2{
+  font-size:36px;
+  color:hsl(248, 82%, 52%);
+  margin-bottom:15px;
+}
+
+.image-section p{
+  font-size:16px;
+  line-height:1.8;
+}
+/* ===== About White Section ===== */
+.about-section{
+  background:#fff;
+  padding:100px 20px;
+}
+
+.about-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:60px;
+  flex-direction:row-reverse; /* الكلام يمين – الصورة شمال */
+}
+
+.about-image video {
+  width: 100%;
+  max-width: 380px;          /* 👈 حجم الفيديو */
+  height: auto;
+  border-radius: 20px;
+  box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+}
+
+.logo-box{
+  background:#fff;
+  border-radius:20px;
+  padding:25px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  transition:.3s;
+}
+@media (max-width: 768px) {
+  .about-image video {
+    max-width: 260px;
+  }
+}
+
+/* Image */
+.about-image{
+  flex:1;
+}
+
+.about-image img{
+  width:100%;
+  max-width:520px;
+}
+
+/* Text */
+.about-text{
+  flex:1;
+}
+
+.about-text h2{
+  font-size:36px;
+  color:hsl(248, 82%, 52%);
+  margin-bottom:25px;
+}
+
+.about-text p{
+  font-size:16px;
+  line-height:1.9;
+  color:#333;
+  margin-bottom:18px;
+}
+
+/* Responsive */
+@media (max-width: 992px){
+  .about-container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .about-image img{
+    max-width:400px;
+  }
+}
+
+.clients-section{
+  background:linear-gradient(135deg,#081a3a,#0b2a5c);
+  padding:80px 20px;
+  color:#fff;
+}
+
+.clients-container{
+  max-width:1200px;
+  margin:auto;
+  display:grid;
+  grid-template-columns:1fr 1.2fr; /* كلام | صور */
+  gap:50px;
+  align-items:center;
+}
+
+/* النص */
+.clients-text h2{
+  font-size:36px;
+  margin-bottom:20px;
+}
+
+.clients-text p{
+  line-height:1.9;
+  font-size:15px;
+  margin-bottom:20px;
+  opacity:.9;
+}
+
+.clients-btn{
+  display:inline-block;
+  background:hsl(248, 82%, 52%);
+  color:#fff;
+  padding:12px 28px;
+  border-radius:30px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+
+/* الصور */
+.about-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;   /* توسيط أفقي */
+  align-items: center;       /* توسيط رأسي */
+}
+.clients-logos {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr); /* صورتين جنب بعض */
+  gap: 20px;
+}
+
+.about-image video {
+  border: 2px solid hsl(248, 82%, 52%);
+  background: #000;
+}
+
+.logo-box img{
+  max-width:100%;
+  max-height:70px;
+}
+
+.logo-box:hover{
+  transform:translateY(-8px);
+}
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  padding: 30px;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  text-decoration: none;
+  color: inherit;
+  transition: 0.3s;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.12);
+}
+
+.card h3 {
+  color:hsl(248, 82%, 52%) ;
+  margin-bottom: 15px;
+}
+/* ===== Services Section ===== */
+.services-section{
+  background:#fff;
+  padding:100px 20px;
+}
+
+.services-container{
+  max-width:1200px;
+  margin:auto;
+}
+
+.services-title{
+  font-size:36px;
+  color:hsl(248, 82%, 52%);
+  margin-bottom:20px;
+}
+
+.services-desc{
+  color:#555;
+  max-width:700px;
+  margin-bottom:50px;
+  line-height:1.9;
+}
+
+.services-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:30px;
+}
+
+.service-card{
+  position: relative;
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.service-card::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #3b2eff, #d21f6f, #3b2eff);
+  background-size: 300% 300%;
+  z-index: -1;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.service-card:hover::before{
+  opacity: 1;
+  animation: glowMove 3s linear infinite;
+}
+
+@keyframes glowMove{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+.service-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(59,46,255,0.4);
+}
+
+
+.service-card h3{
+  color:hsl(248, 82%, 52%);
+  margin-bottom:15px;
+  font-size:22px;
+}
+
+.service-card p{
+  font-size:15px;
+  line-height:1.8;
+  color:#444;
+}
+
+.services-section{
+  background:#fff;
+  padding:100px 20px;
+}
+
+.services-container{
+  max-width:1200px;
+  margin:auto;
+  text-align:center;
+}
+
+.services-title{
+  font-size:36px;
+  color:#000;
+  margin-bottom:15px;
+}
+
+.services-desc{
+  max-width:700px;
+  margin:0 auto 60px;
+  color:#555;
+  line-height:1.8;
+}
+
+.services-cards{
+  display:grid;
+  grid-template-columns:repeat(auto-fit, minmax(250px,1fr));
+  gap:30px;
+}
+
+/* كارت الخدمة */
+.service-card{
+  background:#fff;
+  padding:40px 30px;
+  border-radius:25px;
+  text-decoration:none;
+  color:#000;
+  box-shadow:0 15px 40px rgba(0,0,0,0.08);
+  transition:.3s ease;
+}
+
+.service-card:hover{
+  transform:translateY(-10px);
+  box-shadow:0 25px 60px rgba(0,0,0,0.12);
+}
+
+/* أيقونة الخدمة */
+.service-icon{
+  width:80px;
+  height:80px;
+  background:#eee;
+  color:#fff;
+  font-size:32px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  border-radius:50%;
+  margin:0 auto 25px;
+}
+
+/* العنوان */
+.service-card h3{
+  font-size:20px;
+  margin-bottom:12px;
+  color:hsl(248, 82%, 52%);
+}
+
+/* الوصف */
+.service-card p{
+  font-size:14px;
+  line-height:1.8;
+  color:#555;
+}
+
+.cta-section{
+  background: linear-gradient(135deg,#081a3a,#0b2a5c);
+  padding:100px 20px;
+  color:#fff;
+}
+
+.cta-container{
+  max-width:1200px;
+  margin:auto;
+  display:flex;
+  align-items:center;
+  gap:60px;
+  flex-direction:row-reverse; /* النص يمين – الصورة شمال */
+}
+
+/* Text */
+.cta-text{
+  flex:1;
+}
+
+.cta-small{
+  display:block;
+  font-size:14px;
+  opacity:.8;
+  margin-bottom:15px;
+}
+
+.cta-text h2{
+  font-size:38px;
+  line-height:1.4;
+  margin-bottom:25px;
+}
+
+.cta-text p{
+  font-size:16px;
+  line-height:1.9;
+  opacity:.9;
+  margin-bottom:35px;
+}
+
+.cta-btn{
+  display:inline-block;
+  background:hsl(248, 82%, 52%);
+  color:#fff;
+  padding:14px 34px;
+  border-radius:40px;
+  text-decoration:none;
+  font-size:15px;
+  transition:.3s;
+}
+
+.cta-btn:hover{
+  transform:translateY(-4px);
+  box-shadow:0 15px 30px rgba(0,0,0,.3);
+}
+
+/* Image */
+.cta-image{
+  flex:1;
+  text-align:center;
+}
+
+.cta-image img{
+  max-width:100%;
+  width:520px;
+}
+
+/* Responsive */
+@media (max-width: 992px){
+  .cta-container{
+    flex-direction:column;
+    text-align:center;
+  }
+
+  .cta-text h2{
+    font-size:30px;
+  }
+
+  .cta-image img{
+    width:420px;
+  }
+}
+
+.cta-section{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  background:
+    linear-gradient(
+      90deg,
+      rgba(10, 30, 70, 0.724) 40%,
+      rgba(10, 30, 70, 0.616) 60%,
+      rgba(10, 30, 70, 0.404) 100%
+    ),
+    url("Screenshot 2026-02-03 115210.png");
+  background-repeat:no-repeat;
+  background-position:left center;
+  background-size:contain;
+}
+
+.cta-container{
+  width:100%;
+  padding:80px;
+}
+.cta-container{
+  max-width:1200px;
+  margin:auto;
+  padding:0 40px;
+  display:flex;
+  justify-content:flex-end; /* الكلام يمين جدًا */
+}
+.cta-text{
+  max-width:520px;
+  margin-left:auto; /* النص ناحية اليمين */
+  color:#fff;
+}
+
+.cta-small{
+  color:hwb(248 3% 1%);
+  font-weight:600;
+}
+
+.cta-btn{
+  display:inline-block;
+  margin-top:20px;
+  padding:14px 28px;
+  background:hsl(248, 82%, 52%);
+  color:#fff;
+  border-radius:30px;
+  text-decoration:none;
+}
+.cta-title{
+  color:hsl(248, 44%, 96%);
+}
+.testimonials-slider{
+  position: relative;
+  overflow: hidden;
+}
+
+.testimonial-card{
+  display: none;
+  animation: fade 0.8s ease-in-out;
+}
+
+.testimonial-card.active{
+  display: block;
+}
+
+@keyframes fade{
+  from{opacity:0; transform:translateY(20px);}
+  to{opacity:1; transform:translateY(0);}
+}
+.section-title{
+  font-size:40px;
+  font-weight:700;
+  margin-bottom:15px;
+}
+
+.section-desc{
+  max-width:700px;
+  margin:auto;
+  line-height:1.9;
+  color:#555;
+}
+.testimonials-section{
+  padding:80px 20px;
+  background:#fff;
+  text-align:center;
+}
+
+.testimonials-slider{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:30px;
+  max-width:1200px;
+  margin:60px auto 0;
+}
+
+.testimonial-card{
+  background:#f9f9f9;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.testimonial-card h3{
+  color:hsl(248, 82%, 52%);
+  margin-bottom:15px;
+}
+
+.testimonial-card p{
+  line-height:1.9;
+  color:#444;
+}
+.testimonials-section{
+  padding:80px 20px;
+  background:#fff;
+  overflow:hidden;
+}
+
+.section-title{
+  text-align:left;
+  font-size:36px;
+  margin-bottom:15px;
+}
+
+.section-desc{
+  text-align:left;
+  max-width:700px;
+  line-height:1.9;
+  margin-bottom:40px;
+}
+
+.testimonials-slider{
+  display:flex;
+  gap:25px;
+  transition:transform 0.6s ease;
+}
+
+.testimonial-card{
+  min-width:320px;
+  background:#f9f9f9;
+  padding:30px;
+  border-radius:20px;
+  box-shadow:0 10px 25px rgba(0,0,0,0.08);
+  flex-shrink:0;
+}
+
+.testimonial-card h3{
+  color:hsl(248, 82%, 52%);
+  margin-bottom:15px;
+}
+
+.testimonial-card p{
+  line-height:1.9;
+  color:#444;
+}
+
+.testimonials-section{
+  padding:80px 20px;
+  background:#fff;
+}
+
+.testimonials-header{
+  max-width:800px;
+  margin-bottom:50px;
+}
+
+.testimonials-header h2{
+  font-size:42px;
+  font-weight:700;
+}
+
+.testimonials-header p{
+  line-height:1.9;
+  color:#333;
+}
+
+.testimonials{
+  display:flex;
+  gap:40px;
+  padding:80px 40px;
+  align-items:flex-start;
+}
+
+.text-side{
+  width:35%;
+}
+
+.text-side h2{
+  font-size:42px;
+  line-height:1.3;
+}
+
+.text-side p{
+  margin-top:20px;
+  color:#444;
+  line-height:1.8;
+}
+
+.slider-side{
+  width:65%;
+}
+
+.slider{
+  display:flex;
+  gap:20px;
+  overflow:hidden;
+}
+
+.slide{
+  min-width:30%;
+  background:hsl(0, 0%, 96%);
+  border-radius:24px;
+  padding:25px;
+  box-shadow:0 10px 30px #2d1ddcfd;
+  opacity:.4;
+  transform:scale(.95);
+  transition:.4s;
+}
+
+.slide.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+.slide h3{
+  margin-bottom:15px;
+  font-size:18px;
+}
+
+.slide p{
+  font-size:15px;
+  color:#555;
+  line-height:1.7;
+}
+
+.dots{
+  margin-top:25px;
+  display:flex;
+  gap:10px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#b9b7b7;
+  cursor:pointer;
+}
+
+.dot.active{
+  background:hsl(236, 82%, 52%);
+}
+
+.arrow,
+.slider-arrow,
+.swiper-button-next,
+.swiper-button-prev {
+  display: none !important;
+}
+
+
+.section-title {
+  font-size: 38px;      /* تكبير العنوان */
+  font-weight: 800;     /* تخانة */
+  color: hsl(243, 78%, 46%);          /* لون أسود واضح */
+  text-align: left;    /* ناحية اليمين */
+  margin-bottom: 15px;
+  line-height: 1.3;
+}
+
+.testimonials-section {
+  padding: 60px 0;
+  direction: rtl;
+}
+
+.testimonials-slider {
+  width: 100%;
+  padding: 20px 0;
+}
+
+.swiper-wrapper {
+  align-items: stretch;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  box-shadow: 0 10px 25px hsla(237, 85%, 42%, 0.906);
+  height: 100%;
+}
+
+/* إخفاء الأسهم */
+.swiper-button-next,
+.swiper-button-prev {
+  display: none;
+}
+ 
+ .testimonials-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 10px 25px hsl(239, 85%, 41%);
+}
+
+.cta-section {
+  direction: ltr;
+  background:
+    linear-gradient(
+      rgba(6, 18, 43, 0.85),
+      rgba(6, 18, 43, 0.85)
+    ),
+    url("shutterstock_1122339353-Converted-1920x1126.jpeg");
+    
+  background-size: cover;
+  background-position: center;
+  padding: 100px 60px;
+  color: #fff;
+}
+
+.cta-content {
+  max-width: 600px;
+  margin-right: auto;
+}
+
+.cta-content span {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.cta-content h2 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.cta-content p {
+  font-size: 18px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: hsl(239, 85%, 41%);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+}
+.cta-section {
+  direction: ltr;        /* عربي */
+}
+
+.cta-content {
+  margin-right: 0;
+  margin-left: auto;     /* يخلي المحتوى ناحية اليمين */
+  text-align: left;     /* محاذاة الكتابة يمين */
+}
+.cta-content h2,
+.cta-content p,
+.cta-content span {
+  text-align: left;
+}
+
+.footer {
+  background: #0f122e;
+  color: #fff;
+  padding: 60px 0;
+  direction: ltr;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+}
+
+.footer-container {
+  width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: silver; /* RA فضي */
+}
+
+.about {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-title {
+  font-size: 18px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.footer-title::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 35px;
+  height: 3px;
+  background: hsl(243, 78%, 48%);
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer li i {
+  color: hsl(252, 78%, 48%);
+}
+
+/* Social */
+.social {
+  display: flex;
+  gap: 15px;
+}
+
+.social a {
+  width: 40px;
+  height: 40px;
+  background: hsl(243, 78%, 48%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  background: silver;
+  color: #000;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.contact-list i {
+  color: hsl(244, 78%, 48%);
+  font-size: 18px;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.contact-list i {
+  color: hsla(246, 72%, 47%, 0.511); /* فضي */
+  font-size: 18px;
+}
+.contact-list i {
+  display: inline-block !important;
+  color: #76a0ef9f !important;
+  font-size: 30
+  px;
+}
+
+.contact-fab {
+  position: fixed;        /* 👈 ده اللي يخليها تتحرك مع الصفحة */
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.contact-fab {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  z-index: 9999;
+  direction: ltr;
+}
+
+.contact-main {
+  width: 60px;
+  height: 60px;
+  background: #3b49df;
+  color: #fff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+  cursor: pointer;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+}
+
+
+body {
+  font-family: "Cairo", sans-serif;
+}
+
+/* العنوان */
+.title,
+h1 {
+  font-weight: 900; /* Cairo Black */
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+/* النص العادي */
+.text,
+p {
+  font-weight: 400; /* Cairo Regular */
+  font-size: clamp(14px, 2.5vw, 18px);
+}
+
+/* الزرار */
+.btn,
+button {
+  font-family: "Cairo", sans-serif;
+  font-weight: 600; /* Cairo SemiBold */
+  font-size: clamp(16px, 3vw, 20px);
+}
+
+.services-title {
+  color: #2563eb; /* أزرق احترافي */
+}
+
+/* السكشن */
+.about-section {
+  background: linear-gradient(135deg, #0f172a, #1e3a8a, #2563eb);
+  padding: 100px 20px;
+  color: #fff;
+  position: relative;
+  overflow: hidden;
+}
+
+/* طبقة شفافة */
+.about-section::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+/* الكونتينر */
+.about-container {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 50px;
+  position: relative;
+  z-index: 1;
+  flex-wrap: wrap;
+}
+
+/* الفيديو */
+.about-image {
+  flex: 1;
+}
+
+.about-image video {
+  width: 100%;
+  border-radius: 15px;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* النص */
+/* النص */
+.about-text {
+  flex: 1;
+  text-align: right;
+  color: #ffffff; /* كل النص أبيض */
+}
+
+/* العنوان الرئيسي */
+.about-text h2 {
+  font-size: 36px;
+  margin-bottom: 20px;
+  color: #2563eb; /* أزرق واضح */
+}
+
+/* العنوان الصغير */
+.about-text h3 {
+  margin: 30px 0 15px;
+  font-size: 22px;
+  color: #3b82f6; /* أزرق أفتح شوية */
+}
+
+/* الفقرات */
+.about-text p,
+.about-text li {
+  color: #ffffff; /* تأكيد إنهم أبيض */
+}
+
+
+/* القائمة */
+.expertise-list {
+  list-style: none;
+  padding: 0;
+}
+
+.expertise-list li {
+  margin-bottom: 12px;
+  position: relative;
+  padding-right: 25px;
+}
+
+.expertise-list li::before {
+  content: "✔";
+  position: absolute;
+  right: 0;
+  color: #60a5fa;
+  font-weight: bold;
+}
+
+/* الزر */
+.hero-btn {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 12px 30px;
+  background: hsl(237, 97%, 46%);
+  color: #fff;
+  text-decoration: none;
+  border-radius: 30px;
+  font-weight: bold;
+  transition: 0.3s;
+}
+
+.hero-btn:hover {
+  background: #2563eb;
+  transform: translateY(-3px);
+}
+
+/* ريسبونسيف */
+@media (max-width: 768px) {
+  .about-container {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-text {
+    text-align: center;
+  }
+}
+
+
+
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<header class="site-header">
+  <div class="container">
+
+    <!-- Right -->
+    <div class="logo">IYORA</div>
+
+    <!-- Left -->
+    <div class="left-area">
+        <div class="lang-switcher">
+    <div class="lang-icon" id="langIcon">🌐</div>
+    <ul class="lang-menu" id="langMenu">
+      <li><a href="index1.html"> Arabic</a></li>
+      <li><a href="index2.html"> English</a></li>
+    </ul>
+  </div>
+      <div class="menu-icon" id="menuIcon">☰</div>
+      <a href="page15.html" class="btn">  Request for quotation  </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- Menu -->
+<nav class="menu" id="menu">
+  <ul>
+    <li><a href="index2.html">Home</a></li>
+     <LI><a href="page10.html"> About Us</a></LI>
+    <li><a href="page11.html">Services</a></li>
+    <li><a href="page14.html"> Contact Us</a></li>
+   
+  </ul>
+</nav>
+
+<!-- Hero Section -->
+  <section class="image-section">
+
+  <!-- الفيديو الخلفية -->
+  <video autoplay muted loop playsinline class="bg-video">
+    <source src="WhatsApp Video 2026-02-20 at 9.37.38 PM.mp4" type="video/mp4">
+  </video>
+
+  <!-- طبقة شفافة -->
+  <div class="overlay"></div>
+
+  <!-- النص -->
+  <div class="text">
+    <h1>
+   Website Design & Digital Marketing
+    </h1>
+    <p>
+        We are a full-service digital marketing agency, helping brands and individuals build a strong and impactful online presence.
+We provide smart, integrated solutions that combine digital marketing, content creation, design, development, and branding — transforming ideas into real results and measurable growth.
+
+At IYORA, we don’t just run ads — we craft complete digital experiences that reflect the strength of your brand, build trust with your audience, and position you exactly where you belong in front of your customers.
+    </p>
+    <a href="page1.html" class="hero-btn">Services</a>
+  </div>
+</section>
+<!-- About Section -->
+<section class="about-section">
+  <div class="about-container">
+
+    <!-- Image -->
+    <div class="about-image">
+  <video autoplay muted loop playsinline>
+    <source src="تصميم بدون عنوان (3).mp4" type="video/mp4">
+  </video>
+</div>
+
+    <!-- Text -->
+    <div class="about-text">
+      <h2>Best website design company in Egypt </h2>
+
+      <p>
+        For over 12 years, IYORA has established itself as a comprehensive digital agency, combining professional website design and smart digital marketing, to be one of the best digital marketing companies in Egypt.
+    </p>
+      <p>
+       
+We offer a comprehensive suite of digital solutions tailored to meet the needs of startups and large brands, with a focus on performance, experience, and achieving real, measurable results.
+    </p>
+
+      <h3> We are experienced in</h3>
+
+<ul class="expertise-list">
+  <li>Photography</li>
+  <li>Video Production</li>
+  <li> Digital marketing and brand building</li>
+  <li> Search engine optimization (SEO)  </li>
+  <li> Visual identity design </li>
+  <li> Website programming and e-commerce store development  </li>
+</ul>
+
+      <BR><BR>
+        <a href="page.html" class="hero-btn">?Who are we </a>
+    </div>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="services-container">
+
+    <h2 class="services-title">Our services</h2>
+    <p class="services-desc">
+        
+We offer a comprehensive suite of creative and technical services to help you build a strong brand and achieve tangible results. We transform your ideas into compelling visual stories and impactful digital experiences through professional photography, video production, graphic design, and website development, helping you attract customers, enhance your brand, and confidently and professionally boost sales. We create an attention-grabbing and results-driven digital presence with integrated photography, video, graphic, and development services tailored to your business's growth
+    </p>
+
+    <div class="services-cards">
+
+      <a href="photography.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect x="8" y="18" width="48" height="30" rx="6" stroke="#3b2eff" stroke-width="2"/>
+      <circle cx="32" cy="33" r="8" stroke="#d21f6f" stroke-width="2"/>
+      <rect x="20" y="12" width="8" height="6" rx="2" stroke="#3b2eff" stroke-width="2"/>
+    </svg>
+  </div>
+  <h3>photography</h3>
+  <p> 
+Professional photography of products, people, and projects in the highest quality..</p>
+</a>
+
+
+     <a href="video.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect x="8" y="16" width="40" height="32" rx="6" stroke="#3b2eff" stroke-width="2"/>
+      <polygon points="30,26 30,38 42,32" fill="#d21f6f"/>
+    </svg>
+  </div>
+  <h3>video production</h3>
+  <p> 
+Producing advertising and marketing videos that reflect your brand identity.</p>
+</a>
+
+
+     <a href="graphic.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M18 46L44 20" stroke="#3b2eff" stroke-width="2"/>
+      <circle cx="16" cy="48" r="4" stroke="#d21f6f" stroke-width="2"/>
+      <rect x="40" y="16" width="8" height="8" stroke="#3b2eff" stroke-width="2"/>
+    </svg>
+  </div>
+  <h3>Graphic</h3>
+  <p>
+Modern designs and a complete visual identity for your brand. </p>
+</a>
+
+<a href="programming.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect x="10" y="14" width="44" height="30" rx="6" stroke="#3b2eff" stroke-width="2"/>
+      <path d="M24 28L20 32L24 36" stroke="#d21f6f" stroke-width="2"/>
+      <path d="M40 28L44 32L40 36" stroke="#d21f6f" stroke-width="2"/>
+    </svg>
+  </div>
+  <h3>Programming</h3>
+  <p>
+Professional programming of websites, online stores, and applications. </p>
+</a>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="cta-container">
+
+    <div class="cta-text">
+      <span class="cta-small"> ?Ready to get started</span>
+
+      <h2 class="cta-title">
+
+We are ready to make you number one in everything you strive to achieve.
+</h2>
+     <p>
+        
+Your partner in many success stories. Get to know us better through the company profile or contact the marketing team to discover more about how we can help you achieve your goals.
+      </p>
+<a href="https://wa.me/01036010020?text=مرحبا!%20أود%20التواصل%20معكم%20حول%20مشروعي" 
+   class="cta-btn" target="_blank">
+Contact us now and let us achieve the success of your brand 
+</a>
+  
+    </div>
+
+  </div>
+</section>
+
+
+<section class="testimonials-section">
+
+  <h2 class="section-title">Customer reviews and trust in us </h2>
+  <p class="section-desc">
+
+Genuine testimonials from our clients reflect the quality of our services and our unwavering commitment to providing the best possible experience. We are proud of our clients' trust and their authentic testimonials, which demonstrate the quality of our services and our continuous dedication to delivering innovative solutions and tangible results that help our partners achieve success and sustained growth.
+
+  </p>
+
+  <div class="swiper testimonials-slider">
+    <div class="swiper-wrapper">
+
+      <div class="swiper-slide testimonial-card">
+        <h3> Ahmed Ashraf </h3>
+        <p> Truly one of the best companies you can work with — outstanding commitment and excellent quality
+        </p>
+      </div>
+
+      <div class="swiper-slide testimonial-card">
+        <h3>Bara Abdelbary </h3>
+        <p> Very respectful team, highly professional work, and continuous support even after delivery.</p>
+      </div>
+
+      <div class="swiper-slide testimonial-card">
+        <h3> Bakr El Khodeiry</h3>
+        <p>Professional team, fast delivery and great results.</p>
+      </div>
+
+      <div class="swiper-slide testimonial-card">
+        <h3> Sara Mohamed</h3>
+        <p>An excellent experience from start to finish, with great attention to detail .</p>
+      </div>
+
+      <div class="swiper-slide testimonial-card">
+        <h3>
+            Youssef Yehia </h3>
+        <p>A very cooperative team that quickly understands the client’s needs. </p>
+      </div>
+
+    </div>
+
+    <!-- النقاط بس -->
+    <div class="swiper-pagination"></div>
+  </div>
+
+</section>
+
+<section class="cta-section">
+  <div class="cta-content">
+    <span> ?Are you ready </span>
+    <h2> 
+Start your project with us now </h2>
+    <p>
+       
+Contact one of our experts now to get all the answers that are hindering your success, or to start building your online presence professionally.
+    </p>
+   <a 
+  href="https://wa.me/01036010012?text=مرحباً،%20حابب%20استفسر%20عن%20خدمات%20IYORA"
+  class="cta-btn"
+  target="_blank"
+>
+ Contact the sales team
+</a>
+
+  </div>
+</section>
+
+
+
+<script>
+const menuIcon = document.getElementById("menuIcon");
+const menu = document.getElementById("menu");
+
+menuIcon.onclick = function(){
+  menu.classList.toggle("show");
+}
+
+
+  const testimonials = document.querySelectorAll('.testimonial-card');
+  let current = 0;
+
+  function showRandomTestimonial() {
+    testimonials[current].classList.remove('active');
+
+    let random;
+    do {
+      random = Math.floor(Math.random() * testimonials.length);
+    } while (random === current);
+
+    current = random;
+    testimonials[current].classList.add('active');
+  }
+
+  testimonials[current].classList.add('active');
+
+  setInterval(showRandomTestimonial, 4000); // كل 4 ثواني
+
+const slider = document.querySelector('.testimonials-slider');
+let index = 0;
+
+function moveSlider(){
+  const cardWidth = document.querySelector('.testimonial-card').offsetWidth + 25;
+  index++;
+
+  if(index >= slider.children.length){
+    index = 0;
+  }
+
+  slider.style.transform = `translateX(${index * cardWidth}px)`;
+}
+
+setInterval(moveSlider, 3000);
+new Swiper('.testimonials-slider', {
+  slidesPerView: 2,        // عدد المربعات الظاهرة
+  spaceBetween: 20,
+  loop: true,
+  direction: 'horizontal',
+  rtl: true,               // مهم عشان عربي
+  speed: 1000,             // سرعة الحركة
+  autoplay: {
+    delay: 2500,           // كل قد ايه يتحرك
+    reverseDirection: false, // 👈 يدخل من اليمين ويخرج من الشمال
+    disableOnInteraction: false,
+  },
+  pagination: {
+    el: '.swiper-pagination',
+    clickable: true,
+  },
+  breakpoints: {
+    0: {
+      slidesPerView: 2,
+    },
+    768: {
+      slidesPerView: 2,
+    },
+    1024: {
+      slidesPerView: 3,
+    }
+  }
+});
+
+window.addEventListener("scroll", () => {
+  const section = document.querySelector(".image-section");
+  const headerHeight = 80; // ارتفاع الهيدر
+  const scrollY = window.scrollY;
+
+  const sectionTop = section.offsetTop - headerHeight;
+  const sectionHeight = section.offsetHeight;
+
+  if (
+    scrollY >= sectionTop &&
+    scrollY <= sectionTop + sectionHeight
+  ) {
+    const progress = scrollY - sectionTop;
+
+    /* 👇 حركة تقيلة وواضحة */
+    const move = progress * 0.7;
+
+    section.style.backgroundPosition = `center ${-120 + move}px`;
+  }
+});
+
+</script>
+<script>
+  const langIcon = document.getElementById("langIcon");
+  const langMenu = document.getElementById("langMenu");
+
+  langIcon.addEventListener("click", function () {
+    langMenu.style.display =
+      langMenu.style.display === "block" ? "none" : "block";
+  });
+
+  // يقفل لو ضغطت بره
+  document.addEventListener("click", function (e) {
+    if (!langIcon.contains(e.target) && !langMenu.contains(e.target)) {
+      langMenu.style.display = "none";
+    }
+  });
+</script>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h2 class="logo">
+        <span>IYORA</span>
+      </h2>
+      <p class="about">
+        IYORA Digital Agency provides creative and technical solutions
+        to help brands grow and succeed digitally.
+      </p>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-col">
+      <h3 class="footer-title">Services</h3>
+      <ul>
+        <li> Photography</li>
+        <li> Video Production</li>
+        <li> Graphic Design</li>
+        <li> Programming</li>
+      </ul>
+    </div>
+
+    <!-- Contact -->
+     <div class="footer-col">
+  <h3 class="footer-title">Contact Us</h3>
+
+  <ul class="contact-list">
+    <li>
+     Address: Egypt – Al Sharqia – Kafr Saqr
+    </li>
+
+  
+<li>
+    Call Us: 01036010020
+
+</li>
+
+<li>
+    Sales Team Numbers:
+    <ul class="sales-numbers">
+        <li>01036010012</li>
+        <li>01036010013</li>
+        <li>01036010014</li>
+        <li>01036010015</li>
+    </ul>
+</li>
+
+<li>
+    Complaints Number: 01036010021
+</li>
+
+    <li>
+       Email: iyora_media@gamil.com
+    </li>
+  </ul>
+</div>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
+

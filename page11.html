@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="eg" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IYORA</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <style>
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family: Arial, sans-serif;
+}
+html, body, * {
+  font-family: 'Noto Kufi Arabic', sans-serif !important;
+}
+h1, h2, h3, h4 {
+  font-weight: 700;
+}
+
+p, li {
+  font-weight: 400;
+}
+button, .btn {
+  font-weight: 500;
+}
+body {
+  direction: ltr;
+  text-align: left;
+}
+p {
+  line-height: 1.9;
+}
+
+h1, h2, h3, h4 {
+  line-height: 1.5;
+}
+
+
+body{
+  padding-top:80px;
+  background:#000;
+}
+  /* ===== Header ===== */
+.site-header{
+  position:fixed;
+  top:0;
+  right:0;
+  width:100%;
+  background:#fff;
+  border-bottom:1px solid #eee;
+  z-index:1000;
+}
+
+.container{
+  max-width:1200px;
+  margin:auto;
+  padding:15px 20px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+}
+
+/* Logo */
+.logo{
+  font-size:24px;
+  font-weight:bold;
+  color:hsl(248, 82%, 52%);
+}
+
+/* Left (Menu + Button) */
+.left-area{
+  display:flex;
+  align-items:center;
+  gap:15px;
+}
+
+.menu-icon{
+  font-size:26px;
+  cursor:pointer;
+}
+
+.btn{
+  background:hsl(248, 82%, 52%);
+  color:#fff;
+  padding:10px 18px;
+  border-radius:25px;
+  text-decoration:none;
+  font-size:14px;
+}
+
+/* Language Switcher */
+.lang-switcher {
+  position: relative;
+}
+
+.lang-icon {
+  cursor: pointer;
+  font-size: 20px;
+  margin-left: 15px;
+}
+
+.lang-menu {
+  position: absolute;
+  top: 35px;
+  right: 0;
+  background: #fff;
+  list-style: none;
+  padding: 10px 0;
+  margin: 0;
+  width: 150px;
+  border-radius: 8px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  display: none;
+}
+
+.lang-menu li {
+  padding: 8px 15px;
+}
+
+.lang-menu li a {
+  text-decoration: none;
+  color: #333;
+  display: block;
+}
+
+.lang-menu li:hover {
+  background: #f2f2f2;
+}
+
+/* ===== Side Menu ===== */
+.menu{
+  position:fixed;
+  top:80px;
+  right:-100%;
+  width:260px;
+  height:100%;
+  background:#111;
+  transition:0.3s ease;
+  z-index:999;
+}
+
+.menu.show{
+  right:0;
+}
+
+.menu ul{
+  list-style:none;
+  padding:30px;
+}
+
+.menu li{
+  margin-bottom:20px;
+}
+
+.menu a{
+  color:#fff;
+  text-decoration:none;
+  font-size:18px;
+}
+
+.menu a:hover{
+  color:hsl(248, 82%, 52%);
+}
+
+.footer {
+  background: #0f122e;
+  color: #fff;
+  padding: 60px 0;
+  direction: ltr;
+  font-family: 'Noto Kufi Arabic', sans-serif;
+}
+
+.footer-container {
+  width: 90%;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 40px;
+}
+
+.logo {
+  font-size: 34px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: silver; /* RA فضي */
+}
+
+.about {
+  margin-top: 15px;
+  font-size: 14px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.footer-title {
+  font-size: 18px;
+  margin-bottom: 15px;
+  position: relative;
+}
+
+.footer-title::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  bottom: -6px;
+  width: 35px;
+  height: 3px;
+  background: hsl(243, 78%, 48%);
+}
+
+.footer ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer li {
+  margin-bottom: 10px;
+  font-size: 14px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.footer li i {
+  color: hsl(252, 78%, 48%);
+}
+
+/* Social */
+.social {
+  display: flex;
+  gap: 15px;
+}
+
+.social a {
+  width: 40px;
+  height: 40px;
+  background: hsl(243, 78%, 48%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 18px;
+  transition: 0.3s;
+}
+
+.social a:hover {
+  background: silver;
+  color: #000;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .footer-container {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 600px) {
+  .footer-container {
+    grid-template-columns: 1fr;
+  }
+}
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  font-size: 14px;
+}
+
+.contact-list i {
+  color: hsl(244, 78%, 48%);
+  font-size: 18px;
+}
+
+.contact-list {
+  list-style: none;
+  padding: 0;
+}
+
+.contact-list li {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+  color: #fff;
+  font-size: 14px;
+}
+
+.contact-list i {
+  color: hsla(246, 72%, 47%, 0.511); /* فضي */
+  font-size: 18px;
+}
+.contact-list i {
+  display: inline-block !important;
+  color: #76a0ef9f !important;
+  font-size: 30
+  px;
+}
+
+.testimonials-slider {
+  width: 100%;
+  overflow: hidden;
+}
+
+.testimonial-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 20px;
+  text-align: left;
+  box-shadow: 0 10px 25px hsl(239, 85%, 41%);
+}
+
+.cta-section {
+  direction: ltr;
+  background:
+    linear-gradient(
+      rgba(6, 18, 43, 0.85),
+      rgba(6, 18, 43, 0.85)
+    ),
+    url("shutterstock_1122339353-Converted-1920x1126.jpeg");
+    
+  background-size: cover;
+  background-position: center;
+  padding: 100px 60px;
+  color: #fff;
+}
+
+.cta-content {
+  max-width: 600px;
+  margin-right: auto;
+}
+
+.cta-content span {
+  font-size: 16px;
+  opacity: 0.9;
+}
+
+.cta-content h2 {
+  font-size: 42px;
+  margin: 15px 0;
+}
+
+.cta-content p {
+  font-size: 18px;
+  line-height: 1.8;
+  opacity: 0.9;
+}
+
+.cta-btn {
+  display: inline-block;
+  margin-top: 25px;
+  background: hsl(239, 85%, 41%);
+  color: #fff;
+  padding: 14px 28px;
+  border-radius: 30px;
+  text-decoration: none;
+}
+.cta-section {
+  direction: ltr;        /* عربي */
+}
+
+.cta-content {
+  margin-right: 0;
+  margin-left: auto;     /* يخلي المحتوى ناحية اليمين */
+  text-align: left;     /* محاذاة الكتابة يمين */
+}
+.cta-content h2,
+.cta-content p,
+.cta-content span {
+  text-align: left;
+}
+body {
+  font-family: "Cairo", sans-serif;
+}
+
+/* العنوان */
+.title,
+h1 {
+  font-weight: 900; /* Cairo Black */
+  font-size: clamp(32px, 5vw, 48px);
+}
+
+/* النص العادي */
+.text,
+p {
+  font-weight: 400; /* Cairo Regular */
+  font-size: clamp(14px, 2.5vw, 18px);
+}
+
+/* الزرار */
+.btn,
+button {
+  font-family: "Cairo", sans-serif;
+  font-weight: 600; /* Cairo SemiBold */
+  font-size: clamp(16px, 3vw, 20px);
+}
+
+
+.services-hero {
+  position: relative;
+  height: 75vh;
+  background: url("WhatsApp Image 2026-02-02 at 1.43.31 PM.jpeg") center 40% / cover no-repeat;
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  padding: 80px 120px;
+  color: #fff;
+  direction: ltr;
+  overflow: hidden;
+}
+
+/* طبقة شفافة فوق الصورة */
+.services-hero .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    135deg,
+    #121c38e6,
+    #09173fcc
+  );
+}
+
+/* المحتوى */
+.hero-content {
+  position: relative;
+  max-width: 600px;
+  text-align: left;
+}
+
+.breadcrumb {
+  font-size: 18px;
+  opacity: 0.8;
+}
+
+.hero-content h1 {
+  font-size: 60px;
+  margin: 20px 0;
+  font-weight: 700;
+}
+
+.hero-content p {
+  font-size: 20px;
+  line-height: 1.9;
+  opacity: 0.95;
+}
+
+
+.services-section {
+  background: #f9f9f9;
+  padding: 80px 60px;
+  direction: ltr;
+}
+
+.services-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 40px;
+}
+
+.service-card{
+  position: relative;
+  background: #fff;
+  padding: 30px 20px;
+  border-radius: 15px;
+  text-align: center;
+  transition: 0.4s ease;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.service-card::before{
+  content: "";
+  position: absolute;
+  inset: -2px;
+  border-radius: 15px;
+  background: linear-gradient(45deg, #3b2eff, #d21f6f, #3b2eff);
+  background-size: 300% 300%;
+  z-index: -1;
+  opacity: 0;
+  transition: 0.4s;
+}
+
+.service-card:hover::before{
+  opacity: 1;
+  animation: glowMove 3s linear infinite;
+}
+
+@keyframes glowMove{
+  0%{ background-position: 0% 50%; }
+  50%{ background-position: 100% 50%; }
+  100%{ background-position: 0% 50%; }
+}
+
+.service-card:hover{
+  transform: translateY(-8px);
+  box-shadow: 0 0 30px rgba(59,46,255,0.4);
+}
+
+
+
+
+.services-section {
+  padding: 100px 60px;
+  background: #f8f9ff;
+  direction: ltr;
+}
+
+.services-container {
+  max-width: 1200px;
+  margin: auto;
+}
+
+.services-cards {
+  display: flex;
+  justify-content: center;
+  gap: 30px;
+  flex-wrap: wrap;
+}
+
+/* الكارت */
+.service-card {
+  width: 260px;
+  background: #fff;
+  padding: 40px 25px;
+  border-radius: 20px;
+  text-align: center;
+  text-decoration: none;
+  color: #222;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+  transition: 0.4s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* حركة عند المرور */
+.service-card:hover {
+  transform: translateY(-12px);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.15);
+}
+
+/* حركة عند الضغط */
+.service-card:active {
+  transform: scale(0.95);
+}
+
+/* الايقونة */
+.service-icon {
+  margin-bottom: 20px;
+  transition: 0.4s ease;
+}
+
+.service-card:hover .service-icon {
+  transform: rotate(8deg) scale(1.1);
+}
+
+/* العنوان */
+.service-card h3 {
+  font-size: 20px;
+  margin-bottom: 12px;
+  font-weight: 700;
+  color: #3b2eff;
+  text-transform: capitalize;
+}
+
+/* الوصف */
+.service-card p {
+  font-size: 14px;
+  line-height: 1.7;
+  color: #555;
+}
+
+
+
+
+
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <div class="container">
+
+    <!-- Right -->
+    <div class="logo">IYORA</div>
+
+    <!-- Left -->
+    <div class="left-area">
+        <div class="lang-switcher">
+    <div class="lang-icon" id="langIcon">🌐</div>
+    <ul class="lang-menu" id="langMenu">
+      <li><a href="page1.html"> Arabic</a></li>
+      <li><a href="page11.html"> English</a></li>
+    </ul>
+  </div>
+      <div class="menu-icon" id="menuIcon">☰</div>
+      <a href="page15.html" class="btn">  Request for quotation  </a>
+    </div>
+
+  </div>
+</header>
+
+<!-- Menu -->
+<nav class="menu" id="menu">
+  <ul>
+    <li><a href="index2.html">Home</a></li>
+     <LI><a href="page10.html"> About Us</a></LI>
+    <li><a href="page11.html">Services</a></li>
+  
+    <li><a href="page14.html"> Contact Us</a></li>
+   
+  </ul>
+</nav>
+
+
+<section class="services-hero">
+  <div class="overlay"></div>
+
+  <div class="hero-content">
+    <div class="breadcrumb">
+            <div class="top-left-btn">
+  <a href="index1.html" class="btn">Home</a>
+</div>
+    </div>
+    <h1>Services</h1>
+
+    <p>
+    We always strive to deliver integrated solutions — not just services — because your business needs a dedicated team of specialists, not just a marketing company focused on selling services. We are confident that we are always here to provide the best solutions tailored to your needs and to help you achieve your goals
+    </p>
+  </div>
+</section>
+
+<section class="services-section" id="services">
+  <div class="services-container">
+    <div class="services-cards">
+
+      <a href="photography.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect x="8" y="18" width="48" height="30" rx="6" stroke="#3b2eff" stroke-width="2"/>
+      <circle cx="32" cy="33" r="8" stroke="#d21f6f" stroke-width="2"/>
+      <rect x="20" y="12" width="8" height="6" rx="2" stroke="#3b2eff" stroke-width="2"/>
+    </svg>
+  </div>
+  <h3>photography</h3>
+  <p>Professional photography for products, people, and projects with the highest quality</p>
+</a>
+
+
+     <a href="video.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect x="8" y="16" width="40" height="32" rx="6" stroke="#3b2eff" stroke-width="2"/>
+      <polygon points="30,26 30,38 42,32" fill="#d21f6f"/>
+    </svg>
+  </div>
+  <h3>video production</h3>
+  <p>Production of promotional and marketing videos that reflect your brand identity.</p>
+</a>
+
+
+     <a href="graphic.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <path d="M18 46L44 20" stroke="#3b2eff" stroke-width="2"/>
+      <circle cx="16" cy="48" r="4" stroke="#d21f6f" stroke-width="2"/>
+      <rect x="40" y="16" width="8" height="8" stroke="#3b2eff" stroke-width="2"/>
+    </svg>
+  </div>
+  <h3>Graphic</h3>
+  <p>Modern designs and a complete visual identity for your brand</p>
+</a>
+
+<a href="programming.html" class="service-card">
+  <div class="service-icon">
+    <svg width="64" height="64" viewBox="0 0 64 64" fill="none">
+      <rect x="10" y="14" width="44" height="30" rx="6" stroke="#3b2eff" stroke-width="2"/>
+      <path d="M24 28L20 32L24 36" stroke="#d21f6f" stroke-width="2"/>
+      <path d="M40 28L44 32L40 36" stroke="#d21f6f" stroke-width="2"/>
+    </svg>
+  </div>
+  <h3>Programming</h3>
+  <p>Professional development of websites, e-commerce stores, and applications.</p>
+</a>
+    </div>
+  </div>
+</section>
+<section class="cta-section">
+  <div class="cta-content">
+    <span> ?Are you ready </span>
+    <h2> Start your project with us now  </h2>
+    <p>
+        
+Contact one of our experts now to get all the answers that are hindering your success, or to start building your online presence professionally.
+    </p>
+   <a 
+  href="https://wa.me/01036010012?text=مرحباً،%20حابب%20استفسر%20عن%20خدمات%20IYORA"
+  class="cta-btn"
+  target="_blank">
+Contact the sales team
+</a>
+ </div>
+</section>
+
+<script>
+const menuIcon = document.getElementById("menuIcon");
+const menu = document.getElementById("menu");
+
+menuIcon.addEventListener("click", function () {
+  menu.classList.toggle("show");
+});
+</script>
+<script>
+  const langIcon = document.getElementById("langIcon");
+  const langMenu = document.getElementById("langMenu");
+
+  langIcon.addEventListener("click", function () {
+    langMenu.style.display =
+      langMenu.style.display === "block" ? "none" : "block";
+  });
+
+  // يقفل لو ضغطت بره
+  document.addEventListener("click", function (e) {
+    if (!langIcon.contains(e.target) && !langMenu.contains(e.target)) {
+      langMenu.style.display = "none";
+    }
+  });
+</script>
+
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- Company -->
+    <div class="footer-col">
+      <h2 class="logo">
+        <span>IYORA</span>
+      </h2>
+      <p class="about">
+        IYORA Digital Agency provides creative and technical solutions
+        to help brands grow and succeed digitally.
+      </p>
+    </div>
+
+    <!-- Services -->
+    <div class="footer-col">
+      <h3 class="footer-title">Services</h3>
+      <ul>
+        <li> Photography</li>
+        <li> Video Production</li>
+        <li> Graphic Design</li>
+        <li> Programming</li>
+      </ul>
+    </div>
+
+   <div class="footer-col">
+  <h3 class="footer-title">Contact Us</h3>
+
+  <ul class="contact-list">
+    <li>
+     Address: Egypt – Al Sharqia – Kafr Saqr
+    </li>
+   
+<li>
+    Call Us: 01036010020
+
+</li>
+
+<li>
+    Sales Team Numbers:
+    <ul class="sales-numbers">
+        <li>01036010012</li>
+        <li>01036010013</li>
+        <li>01036010014</li>
+        <li>01036010015</li>
+    </ul>
+</li>
+
+<li>
+    Complaints Number: 01036010021
+</li>
+
+    <li>
+       Email: iyora_media@gamil.com
+    </li>
+  </ul>
+</div>
+      </ul>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
